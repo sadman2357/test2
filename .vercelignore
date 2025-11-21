@@ -1,0 +1,24 @@
+# Python service (not needed for frontend deployment)
+python-service/
+__pycache__/
+*.py
+requirements.txt
+
+# Docker files (not needed for Vercel)
+Dockerfile
+docker-compose.yml
+
+# Development files
+*.md
+!README.md
+CHECKLIST.md
+DEPLOYMENT.md
+
+# Build artifacts (handled by Vercel)
+dist/
+build/
+
+# Environment files (use Vercel dashboard instead)
+.env*
+!.env.example
+

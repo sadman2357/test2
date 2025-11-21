@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_API_URL=http://python-service:8000
+    depends_on:
+      - python-service
+    networks:
+      - agroox-network
+
+  python-service:
+    build:
+      context: ./python-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HF_API_KEY=${HF_API_KEY}
+      - S3_BUCKET=${S3_BUCKET}
+      - S3_KEY=${S3_KEY}
+      - S3_SECRET=${S3_SECRET}
+      - MAX_REQUESTS_PER_MINUTE=60
+      - DEMO_MODE=true
+    volumes:
+      - ./python-service/models:/app/models
+      - ./python-service/data:/app/data
+    networks:
+      - agroox-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+networks:
+  agroox-network:
+    driver: bridge
+
+# Created by Sadman Sakib - Contact: 01685071811
